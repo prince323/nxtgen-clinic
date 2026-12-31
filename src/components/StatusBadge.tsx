@@ -1,0 +1,2 @@
+import type { PatientStatus } from '../types'
+export default function StatusBadge({status}:{status:PatientStatus|'Pending'|'Ready'}){const style={Waiting:'bg-amber-50 text-amber-700',Serving:'bg-teal-50 text-teal-700',Done:'bg-emerald-50 text-emerald-700',Skipped:'bg-slate-100 text-slate-600',Pending:'bg-orange-50 text-orange-700',Ready:'bg-blue-50 text-blue-700'}[status];return <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${style}`}>{status}</span>}

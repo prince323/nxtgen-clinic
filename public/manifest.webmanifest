@@ -1,0 +1,8 @@
+{
+  "name": "NXTgen clinic solutions",
+  "short_name": "NXTgen",
+  "description": "Digital queue and reporting for the next-generation healthcare platform",
+  "start_url": "/", "scope": "/", "display": "standalone",
+  "background_color": "#F5FAFA", "theme_color": "#0D9488",
+  "icons": [{"src":"/nxtgen-clinic-solutions.png","sizes":"768x768","type":"image/png","purpose":"any"}]
+}
