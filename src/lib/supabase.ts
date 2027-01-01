@@ -40,7 +40,14 @@ import { createClient } from '@supabase/supabase-js'
  * );
  */
 
-const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL?.trim() ?? '').replace(/\)+$/, '')
+function normalizeSupabaseUrl(value: string | undefined): string {
+  const trimmed = value?.trim() ?? ''
+  const markdownLink = /^\[(https?:\/\/[^\]]+)\]\((https?:\/\/[^)]+)\)$/.exec(trimmed)
+  if (markdownLink && markdownLink[1] === markdownLink[2]) return markdownLink[2]
+  return trimmed.replace(/\)+$/, '')
+}
+
+const supabaseUrl = normalizeSupabaseUrl(import.meta.env.VITE_SUPABASE_URL)
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim() ?? ''
 
 function getSupabaseConfigError(url: string, anonKey: string): string | null {
