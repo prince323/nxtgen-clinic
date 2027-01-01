@@ -40,10 +40,29 @@ import { createClient } from '@supabase/supabase-js'
  * );
  */
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim() ?? ''
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim() ?? ''
 
-export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey)
+function getSupabaseConfigError(url: string, anonKey: string): string | null {
+  if (!url && !anonKey) return null
+  if (!url || !anonKey) {
+    return 'Set both VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to enable staff sign-in.'
+  }
+
+  try {
+    const parsedUrl = new URL(url)
+    if ((parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') || !parsedUrl.hostname) {
+      return 'VITE_SUPABASE_URL must be a valid HTTP or HTTPS URL.'
+    }
+  } catch {
+    return 'VITE_SUPABASE_URL must be a valid HTTP or HTTPS URL.'
+  }
+
+  return null
+}
+
+export const supabaseConfigError = getSupabaseConfigError(supabaseUrl, supabaseAnonKey)
+export const isSupabaseConfigured = supabaseConfigError === null && Boolean(supabaseUrl && supabaseAnonKey)
 
 export const supabase = isSupabaseConfigured
   ? createClient(supabaseUrl, supabaseAnonKey)

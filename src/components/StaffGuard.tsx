@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { LogOut, LockKeyhole } from 'lucide-react'
-import { isSupabaseConfigured, supabase } from '../lib/supabase'
+import { isSupabaseConfigured, supabase, supabaseConfigError } from '../lib/supabase'
 
 const DEMO_SESSION_KEY = 'clinicflow-local-demo-session'
 
@@ -82,7 +82,10 @@ export default function StaffGuard({ children }: { children: ReactNode }) {
       <h1 id="staff-login-title" className="page-title mt-1 text-3xl">Sign in</h1>
       <p className="mt-2 text-sm text-slate-500">Use your clinic staff account to continue.</p>
       {!isSupabaseConfigured ? <div className="mt-5 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">
-        <p>Supabase is not configured, so staff sign-in is unavailable. You can still explore the app with local demo data.</p>
+        <p role={supabaseConfigError ? 'alert' : undefined}>
+          {supabaseConfigError ?? 'Supabase is not configured, so staff sign-in is unavailable.'}
+          {' '}You can still explore the app with local demo data.
+        </p>
         <p className="mt-2">Demo mode has no account protection. Do not use it with real patient data.</p>
         <button className="touch-button mt-4 w-full bg-teal-700 font-semibold text-white hover:bg-teal-800" type="button" onClick={enterDemoMode}>
           Continue in local demo mode

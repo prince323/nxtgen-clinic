@@ -17,6 +17,9 @@ Open the local URL printed by Vite. Create a production build with `npm run buil
 
 For staff sign-in, copy `.env.example` to `.env.local` and set
 `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from your Supabase project.
+For Vercel, set both variables in the project's Environment Variables settings
+for each deployment environment, using the real project URL and anon/publishable
+key (not the example placeholders), then redeploy.
 Create staff accounts in Supabase Auth; the reception (`/`), doctor (`/doctor`),
 and reports (`/reports`) routes then require an email/password staff session.
 Without Supabase configured, those routes offer an explicit local demo mode
